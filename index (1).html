@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi QR Scanner - Auto Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📶 WiFi QR Scanner</h1>
+            <p>Scan and connect to WiFi instantly</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Mode Selector -->
+            <div class="mode-selector">
+                <div class="mode-btn active" data-mode="auto-connect">
+                    <div class="mode-icon">⚡</div>
+                    <div class="mode-title">Auto-Connect</div>
+                    <div class="mode-desc">Quick connect via camera</div>
+                </div>
+                <div class="mode-btn" data-mode="scan">
+                    <div class="mode-icon">📷</div>
+                    <div class="mode-title">Scan Mode</div>
+                    <div class="mode-desc">View WiFi credentials</div>
+                </div>
+            </div>
+
+            <!-- Auto-Connect Mode -->
+            <div class="mode-content auto-connect-mode active">
+                <div class="auto-connect-section">
+                    <!-- Android Section -->
+                    <div class="platform-card android-card">
+                        <div class="platform-icon">🤖</div>
+                        <div class="platform-title">Android Users</div>
+                        <div class="platform-desc">
+                            Open Google Lens to scan WiFi QR codes and connect automatically
+                        </div>
+                        <a href="google-lens://scan" class="btn btn-success" id="openLensBtn">
+                            Open Google Lens
+                        </a>
+                        <div class="instructions">
+                            <p><strong>If button doesn't work:</strong></p>
+                            <ol>
+                                <li>Open Google Lens app manually</li>
+                                <li>Point camera at WiFi QR code</li>
+                                <li>Tap the notification to connect</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- iOS Section -->
+                    <!-- <div class="platform-card ios-card">
+                        <div class="platform-icon">🍎</div>
+                        <div class="platform-title">iOS Users</div>
+                        <div class="platform-desc">
+                            Use your built-in Camera app for instant WiFi connection
+                        </div>
+                        <div class="instructions">
+                            <ol>
+                                <li>Open the Camera app</li>
+                                <li>Point at the WiFi QR code</li>
+                                <li>Tap the WiFi notification that appears</li>
+                                <li>Your device will connect automatically</li>
+                            </ol>
+                        </div>
+                    </div> -->
+
+                    <!-- Alternative Option -->
+                    <div class="alternative-section">
+                        <p>📱 <strong>No QR code available?</strong></p>
+                        <p>Switch to <span class="switch-link" data-target="scan">Scan Mode</span> to scan QR codes directly from this website</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scan Mode -->
+            <div class="mode-content scan-mode">
+                <div class="scanner-container">
+                    <div class="start-screen" id="startScreen">
+                        <div class="camera-icon">📷</div>
+                        <h3>Ready to Scan</h3>
+                        <p>Click the button below to start scanning WiFi QR codes</p>
+                        <button class="btn" id="startScanBtn">Start Camera</button>
+                    </div>
+                    <div id="reader" style="display: none;"></div>
+                    <div class="scanner-controls" id="scannerControls" style="display: none; text-align: center;">
+                        <button class="btn btn-stop" id="stopScanBtn">Stop Scanning</button>
+                    </div>
+                </div>
+
+                <!-- Result Container -->
+                <div class="result-container" id="resultContainer">
+                    <div class="result-title">
+                        <span>✅</span>
+                        <span>WiFi Network Detected!</span>
+                    </div>
+                    <div class="result-details">
+                        <div class="result-item">
+                            <strong>Network Name (SSID):</strong>
+                            <div class="result-value" id="resultSsid">-</div>
+                            <button class="copy-btn" data-copy="ssid">Copy</button>
+                        </div>
+                        <div class="result-item">
+                            <strong>Password:</strong>
+                            <div class="result-value" id="resultPassword">-</div>
+                            <button class="copy-btn" data-copy="password">Copy</button>
+                        </div>
+                        <div class="result-item">
+                            <strong>Security Type:</strong>
+                            <div class="result-value" id="resultSecurity">-</div>
+                        </div>
+                        <div class="result-item">
+                            <strong>Hidden Network:</strong>
+                            <div class="result-value" id="resultHidden">-</div>
+                        </div>
+                    </div>
+                    <div class="connect-instructions">
+                        <h4>📱 How to Connect:</h4>
+                        <ol>
+                            <li>Open your device's WiFi settings</li>
+                            <li>Find the network: <strong id="connectSsid">-</strong></li>
+                            <li>Enter the password shown above</li>
+                            <li>Tap Connect</li>
+                        </ol>
+                    </div>
+                    <button class="btn" id="scanAgainBtn">Scan Another Code</button>
+                </div>
+
+                <!-- Info Section -->
+                <div class="info-section">
+                    <h4>ℹ️ About Scan Mode</h4>
+                    <p>This mode uses your device camera to scan WiFi QR codes and extract the network credentials. You'll need to manually enter the password in your WiFi settings.</p>
+                    <p><strong>For automatic connection</strong>, switch to Auto-Connect mode and use Google Lens (Android) or Camera app (iOS).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
